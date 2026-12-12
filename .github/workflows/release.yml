@@ -1,0 +1,63 @@
+name: Test and release
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check options and packaged files
+        run: |
+          python3 test_options.py
+          sha256sum -c SHA256SUMS
+          bash -n trill_player/players.sh
+          sh -n trill_player/start.sh
+          test -s trill_player/licenses/MPL-2.0
+          test -s trill_player/licenses/encoding_rs/LICENSE-WHATWG
+          ! grep -q codec-aac trill_player/licenses/dependencies.txt
+          while read -r name version; do
+            if [[ $name == symphonia* ]]; then
+              tar tzf "trill_player/licenses/source/$name-${version#v}.crate" >/dev/null
+            fi
+          done < trill_player/licenses/dependencies.txt
+      - name: Build native runtime and start two rooms without network access
+        run: |
+          docker build -t trill-test trill_player
+          bash test_startup.sh
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Publish tested tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -eu
+          version=$(sed -n 's/^version: "\(.*\)"$/\1/p' trill_player/config.yaml)
+          test "$TAG" = "v$version"
+          archive="trill-player-haos-$version.tar.gz"
+          tar czf "$archive" repository.yaml trill_player
+          sha256sum "$archive" > "$archive.sha256"
+          gh release create "$TAG" --verify-tag --title "Trill Player $version" \
+            --notes-file trill_player/CHANGELOG.md "$archive" "$archive.sha256"
