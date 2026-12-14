@@ -1,8 +1,9 @@
-863fe8aa997973549cf08165dbc289e7f421fa71045ebccdeb2b0b36de6273cf  trill_player/bin/amd64/trill-player
-e6a020de2c0e418f40344faf3eb2ea200a7be34fa60bfcb61fbc87c2043d47c9  trill_player/bin/arm64/trill-player
+40b2f1d441e3011c684ef6caca91150cae32181537b54d6b9d90fdab42792cc5  trill_player/bin/amd64/trill-player
+e9ce92f1e88bbef239ca73bac0df699db9fce6055fff31e6ebf1bae9552d45d7  trill_player/bin/arm64/trill-player
 5773a4c030a19d9bfaa090f49746ff35c75dfddfa700df7a5939d5e076a57039  trill_player/licenses/source/symphonia-0.5.5.crate
 c91565e180aea25d9b80a910c546802526ffd0072d0b8974e3ebe59b686c9976  trill_player/licenses/source/symphonia-bundle-flac-0.5.5.crate
 4872dd6bb56bf5eac799e3e957aa1981086c3e613b27e0ac23b176054f7c57ed  trill_player/licenses/source/symphonia-bundle-mp3-0.5.5.crate
+4c263845aa86881416849c1729a54c7f55164f8b96111dba59de46849e73a790  trill_player/licenses/source/symphonia-codec-aac-0.5.5.crate
 f025837c309cd69ffef572750b4a2257b59552c5399a5e49707cc5b1b85d1c73  trill_player/licenses/source/symphonia-codec-vorbis-0.5.5.crate
 ea00cc4f79b7f6bb7ff87eddc065a1066f3a43fe1875979056672c9ef948c2af  trill_player/licenses/source/symphonia-core-0.5.5.crate
 2b4955c67c1ed3aa8ae8428d04ca8397fbef6a19b2b051e73b5da8b1435639cb  trill_player/licenses/source/symphonia-format-ogg-0.5.5.crate

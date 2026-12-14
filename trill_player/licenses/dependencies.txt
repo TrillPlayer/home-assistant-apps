@@ -13,6 +13,7 @@ simdutf8 v0.1.5
 symphonia v0.5.5
 symphonia-bundle-flac v0.5.5
 symphonia-bundle-mp3 v0.5.5
+symphonia-codec-aac v0.5.5
 symphonia-codec-vorbis v0.5.5
 symphonia-core v0.5.5
 symphonia-format-ogg v0.5.5
