@@ -8,12 +8,12 @@ lazy_static v1.5.1
 log v0.4.35
 multiversion_no_op v1.0.0
 rustversion v1.0.23
+rusty_aac v2.3.0
 scopeguard v1.2.0
 simdutf8 v0.1.5
 symphonia v0.5.5
 symphonia-bundle-flac v0.5.5
 symphonia-bundle-mp3 v0.5.5
-symphonia-codec-aac v0.5.5
 symphonia-codec-vorbis v0.5.5
 symphonia-core v0.5.5
 symphonia-format-ogg v0.5.5
